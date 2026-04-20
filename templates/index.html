@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <title>GCDS Students Demo</title>
+</head>
+<body>
+
+   {% if result and message %}
+        <p class="message-{{ result }}">{{ message }}</p>
+    {% endif %}
+
+    <h2>All Students</h2>
+    <table>
+    <tr>
+        <th>id</th>
+        <th>Name</th>
+        <th>Email</th>
+        <th>Grade</th>
+        <th>Enrollment Date</th>
+    </tr>
+    {% for student in students %}
+    <tr>
+        <td>{{ student[0] }}</td>
+        <td>{{ student[1] + " " + student[2] }}</td>
+        <td>{{ student[4] }}</td>
+        <td>{{ student[3] }}</td>
+        <td>{{ student[5].strftime("%B %d, %Y")}}</td>
+    </tr>
+    {% endfor %}
+    </table>
+    <div class="flex-container">
+         
+        <div>
+            <h2>Insert New Student</h2>
+            <form action="/submit" method="post">
+                <label for="first_name">First Name:</label><br>
+                <input type="text" id="first_name" name="first_name" maxlength="50"><br><br>
+
+                <label for="last_name">Last Name:</label><br>
+                <input type="text" id="last_name" name="last_name" maxlength="50"><br><br>
+
+                <label for="grade_level">Grade Level:</label><br>
+                <input type="number" id="grade_level" name="grade_level"><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" maxlength="100"><br><br>
+
+                <label for="enrollment_date">Enrollment Date:</label><br>
+                <input type="date" id="enrollment_date" name="enrollment_date"><br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+        <div>
+            <h2>Delete Student by ID</h2>
+            <form action="/delete_student" method="post">
+                <label for="student_id">Student ID: </label><br>
+                <input type="number" id="student_id" name="student_id"><br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+        
+        <div>
+            <h2>Update Student </h2>
+            <p>leave field blank to keep current value</p>
+            <form action="/update_student" method="post">
+                <label for="student_id">Student ID:</label><br>
+                <input type="text" id="student_id" name="student_id" maxlength="50"><br><br>
+
+                <label for="first_name">First Name:</label><br>
+                <input type="text" id="first_name" name="first_name" maxlength="50"><br><br>
+
+                <label for="last_name">Last Name:</label><br>
+                <input type="text" id="last_name" name="last_name" maxlength="50"><br><br>
+
+                <label for="grade_level">Grade Level:</label><br>
+                <input type="number" id="grade_level" name="grade_level"><br><br>
+
+                <label for="email">Email:</label><br>
+                <input type="email" id="email" name="email" maxlength="100"><br><br>
+
+                <label for="enrollment_date">Enrollment Date:</label><br>
+                <input type="date" id="enrollment_date" name="enrollment_date"><br><br>
+
+                <input type="submit" value="Submit">
+            </form>
+        </div>
+    </div>
+</body>
+</html>
