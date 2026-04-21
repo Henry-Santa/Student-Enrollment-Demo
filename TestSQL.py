@@ -143,7 +143,7 @@ def delete_student():
             DELETE FROM students WHERE student_id = %s
         """
         cursor.execute(delete_query, (student_id,))
-        if cursor.fetchall() == []:
+        if cursor.rowcount == 0:
             raise ValueError(f"Student id {student_id} does not exist")
         connection.commit()
         cursor.close()
